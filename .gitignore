@@ -1,0 +1,15 @@
+# Raw city downloads are not shipped (large, and publishers' terms apply). Recreate with scripts/download_data.py.
+data/raw/crashes_2008_2017.geojson
+data/raw/sidewalks.geojson
+data/raw/sidewalk_ramps.geojson
+data/raw/sidewalk_gaps.geojson
+data/raw/traffic_crashes_2025_2026.csv
+
+# Local environments and editor/OS files
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.env

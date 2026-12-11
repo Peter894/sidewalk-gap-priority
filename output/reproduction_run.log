@@ -1,0 +1,130 @@
+=== baseline_eval
+cells: 908 | test ped/bike crashes: 270 | cells with a test crash: 144
+                                 score  spearman  capture_top10pct  capture_ci_low  capture_ci_high
+                                Random     0.012             0.159           0.057            0.264
+      City rubric only (max gap score)    -0.080             0.050           0.029            0.072
+              Infrastructure need only    -0.237             0.015           0.000            0.060
+Exposure only (traffic proxy + campus)     0.340             0.415           0.306            0.528
+          Crash history only (2008-14)     0.458             0.633           0.543            0.707
+         Blend: risk + need + exposure     0.351             0.548           0.439            0.630
+    Need + exposure (no crash history)     0.169             0.189           0.097            0.261
+=== fusion_test
+cells: 908 | spatial blocks: 40 | target crashes: 270 in 144 cells
+               feature_set  n_features  spearman_mean  spearman_sd  capture10_mean  capture10_sd  deviance_mean
+        crash history only           3          0.436        0.012           0.642         0.012          0.723
+       infrastructure only           5          0.203        0.066           0.178         0.059          1.225
+         destinations only           5          0.232        0.030           0.345         0.072          1.143
+               people only           5          0.046        0.050           0.156         0.060          1.263
+               campus only           2         -0.044        0.054           0.076         0.019          1.307
+         ALL sources fused          20          0.451        0.004           0.639         0.005          0.687
+   fused, no crash history          17          0.309        0.020           0.432         0.048          1.070
+ fused minus crash history          17          0.309        0.020           0.432         0.048          1.070
+fused minus infrastructure          15          0.435        0.005           0.639         0.005          0.699
+  fused minus destinations          15          0.445        0.008           0.646         0.010          0.712
+        fused minus people          15          0.452        0.005           0.640         0.005          0.684
+        fused minus campus          18          0.456        0.004           0.644         0.006          0.679
+
+           fused_vs    metric  mean_gain  share_of_repeats_fused_better
+ crash history only  spearman      0.015                            1.0
+ crash history only capture10     -0.003                            0.2
+infrastructure only  spearman      0.248                            1.0
+infrastructure only capture10      0.461                            1.0
+  destinations only  spearman      0.219                            1.0
+  destinations only capture10      0.294                            1.0
+        people only  spearman      0.405                            1.0
+        people only capture10      0.483                            1.0
+        campus only  spearman      0.496                            1.0
+        campus only capture10      0.563                            1.0
+=== fusion_forward
+recent bike crashes in cells: 118 across 84 of 908 cells
+            feature_set  spearman_mean  spearman_sd  capture10_mean  capture10_sd  deviance_mean
+     crash history only          0.322        0.010           0.560         0.038          0.527
+    infrastructure only          0.080        0.060           0.127         0.052          0.649
+      destinations only          0.065        0.043           0.181         0.047          0.649
+            people only         -0.031        0.045           0.109         0.055          0.658
+            campus only         -0.082        0.043           0.061         0.036          0.664
+      ALL sources fused          0.312        0.009           0.528         0.032          0.520
+fused, no crash history          0.130        0.039           0.226         0.060          0.634
+
+fused minus crash-history-only capture10: mean -0.033; fused better in 15% of repeats
+=== forward_check
+2025-26 in study cells: 2182 crashes (118 bicycle) | cells with a bike crash: 84
+                                     score  spearman_vs_bike_2025_26  capture_top10pct  ci_low  ci_high
+                                    Random                    -0.021             0.136   0.056    0.230
+          City rubric only (max gap score)                    -0.054             0.060   0.030    0.100
+                  Infrastructure need only                    -0.175             0.017   0.000    0.074
+Exposure only (old traffic proxy + campus)                     0.246             0.305   0.211    0.421
+     Crash history only (ped/bike 2008-17)                     0.357             0.562   0.461    0.664
+             Blend: risk + need + exposure                     0.293             0.449   0.336    0.564
+
+Also: correlation of 2008-17 ped/bike history with ALL 2025-26 crashes per cell (activity check): 0.512
+=== tradeoff
+all-cell mean equity: 0.501
+ risk_weight  crash_capture  equity_in_top  gap_share_top20  bad_ramp_share_top20
+         0.0          0.241          0.672            0.502                 0.255
+         0.1          0.304          0.687            0.503                 0.312
+         0.2          0.385          0.671            0.336                 0.348
+         0.3          0.481          0.658            0.219                 0.315
+         0.4          0.504          0.658            0.125                 0.320
+         0.5          0.507          0.642            0.125                 0.299
+         0.6          0.559          0.638            0.125                 0.278
+         0.7          0.626          0.618            0.125                 0.278
+         0.8          0.633          0.608            0.125                 0.277
+         0.9          0.637          0.601            0.125                 0.279
+         1.0          0.644          0.589            0.103                 0.264
+risk         spearman with 2015-17 crashes: +0.458
+need         spearman with 2015-17 crashes: -0.237
+equity       spearman with 2015-17 crashes: +0.115
+exposure_v2  spearman with 2015-17 crashes: +0.164
+priority_v2  spearman with 2015-17 crashes: +0.326
+=== sensitivity_hex_size
+[check] rebuilt 85 m features reproduce cell_features_v2: True
+size 85 m: 908 cells, 165 blocks, 270 target crashes in 144 cells
+size 150 m: 297 cells, 64 blocks, 270 target crashes in 110 cells
+size 200 m: 175 cells, 42 blocks, 270 target crashes in 92 cells
+size 300 m: 84 cells, 16 blocks, 270 target crashes in 55 cells
+size 400 m: 45 cells, 11 blocks, 270 target crashes in 39 cells
+
+  hex_size_m  n_cells  n_blocks             feature_set  spearman  spearman_ci_low  spearman_ci_high  capture10  capture10_ci_low  capture10_ci_high
+         85      908       165      crash history only     0.446            0.384             0.499      0.646             0.551              0.723
+         85      908       165       destinations only     0.253            0.181             0.316      0.380             0.282              0.502
+         85      908       165 fused, no crash history     0.331            0.281             0.383      0.438             0.329              0.544
+         85      908       165       ALL sources fused     0.455            0.399             0.504      0.646             0.556              0.715
+        150      297        64      crash history only     0.638            0.525             0.718      0.532             0.383              0.614
+        150      297        64       destinations only     0.442            0.291             0.563      0.408             0.257              0.494
+        150      297        64 fused, no crash history     0.486            0.350             0.595      0.438             0.246              0.534
+        150      297        64       ALL sources fused     0.659            0.549             0.740      0.502             0.389              0.591
+        200      175        42      crash history only     0.642            0.479             0.752      0.501             0.330              0.581
+        200      175        42       destinations only     0.485            0.317             0.636      0.383             0.251              0.471
+        200      175        42 fused, no crash history     0.440            0.286             0.613      0.402             0.229              0.482
+        200      175        42       ALL sources fused     0.640            0.487             0.760      0.477             0.335              0.575
+        300       84        16      crash history only     0.812            0.699             0.888      0.386             0.268              0.530
+        300       84        16       destinations only     0.682            0.484             0.818      0.396             0.226              0.516
+        300       84        16 fused, no crash history     0.644            0.508             0.787      0.408             0.264              0.508
+        300       84        16       ALL sources fused     0.816            0.712             0.885      0.408             0.286              0.530
+        400       45        11      crash history only     0.837            0.662             0.934      0.415             0.181              0.536
+        400       45        11       destinations only     0.725            0.490             0.853      0.226             0.128              0.459
+        400       45        11 fused, no crash history     0.507            0.289             0.760      0.147             0.056              0.302
+        400       45        11       ALL sources fused     0.828            0.709             0.921      0.387             0.203              0.527
+
+  hex_size_m                                       comparison    metric  mean_diff  ci_low  ci_high  ci_excludes_zero
+         85       ALL sources fused minus crash history only  spearman      0.010  -0.006    0.027             False
+         85       ALL sources fused minus crash history only capture10     -0.002  -0.031    0.027             False
+         85 fused, no crash history minus crash history only  spearman     -0.111  -0.163   -0.063              True
+         85 fused, no crash history minus crash history only capture10     -0.203  -0.306   -0.112              True
+        150       ALL sources fused minus crash history only  spearman      0.023  -0.004    0.051             False
+        150       ALL sources fused minus crash history only capture10     -0.019  -0.089    0.045             False
+        150 fused, no crash history minus crash history only  spearman     -0.149  -0.253   -0.052              True
+        150 fused, no crash history minus crash history only capture10     -0.101  -0.216   -0.015              True
+        200       ALL sources fused minus crash history only  spearman      0.005  -0.047    0.055             False
+        200       ALL sources fused minus crash history only capture10     -0.009  -0.074    0.062             False
+        200 fused, no crash history minus crash history only  spearman     -0.174  -0.307   -0.044              True
+        200 fused, no crash history minus crash history only capture10     -0.101  -0.201   -0.006              True
+        300       ALL sources fused minus crash history only  spearman      0.007  -0.044    0.057             False
+        300       ALL sources fused minus crash history only capture10      0.007  -0.100    0.087             False
+        300 fused, no crash history minus crash history only  spearman     -0.149  -0.297   -0.015              True
+        300 fused, no crash history minus crash history only capture10      0.002  -0.151    0.117             False
+        400       ALL sources fused minus crash history only  spearman      0.023  -0.057    0.152             False
+        400       ALL sources fused minus crash history only capture10     -0.015  -0.123    0.121             False
+        400 fused, no crash history minus crash history only  spearman     -0.256  -0.522   -0.001              True
+        400 fused, no crash history minus crash history only capture10     -0.202  -0.437    0.053             False

@@ -1,0 +1,21 @@
+hex_size_m,comparison,metric,mean_diff,ci_low,ci_high,ci_excludes_zero
+85,ALL sources fused minus crash history only,spearman,0.01,-0.006,0.027,False
+85,ALL sources fused minus crash history only,capture10,-0.002,-0.031,0.027,False
+85,"fused, no crash history minus crash history only",spearman,-0.111,-0.163,-0.063,True
+85,"fused, no crash history minus crash history only",capture10,-0.203,-0.306,-0.112,True
+150,ALL sources fused minus crash history only,spearman,0.023,-0.004,0.051,False
+150,ALL sources fused minus crash history only,capture10,-0.019,-0.089,0.045,False
+150,"fused, no crash history minus crash history only",spearman,-0.149,-0.253,-0.052,True
+150,"fused, no crash history minus crash history only",capture10,-0.101,-0.216,-0.015,True
+200,ALL sources fused minus crash history only,spearman,0.005,-0.047,0.055,False
+200,ALL sources fused minus crash history only,capture10,-0.009,-0.074,0.062,False
+200,"fused, no crash history minus crash history only",spearman,-0.174,-0.307,-0.044,True
+200,"fused, no crash history minus crash history only",capture10,-0.101,-0.201,-0.006,True
+300,ALL sources fused minus crash history only,spearman,0.007,-0.044,0.057,False
+300,ALL sources fused minus crash history only,capture10,0.007,-0.1,0.087,False
+300,"fused, no crash history minus crash history only",spearman,-0.149,-0.297,-0.015,True
+300,"fused, no crash history minus crash history only",capture10,0.002,-0.151,0.117,False
+400,ALL sources fused minus crash history only,spearman,0.023,-0.057,0.152,False
+400,ALL sources fused minus crash history only,capture10,-0.015,-0.123,0.121,False
+400,"fused, no crash history minus crash history only",spearman,-0.256,-0.522,-0.001,True
+400,"fused, no crash history minus crash history only",capture10,-0.202,-0.437,0.053,False

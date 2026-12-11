@@ -1,0 +1,11 @@
+fused_vs,metric,mean_gain,share_of_repeats_fused_better
+crash history only,spearman,0.015,1.0
+crash history only,capture10,-0.003,0.2
+infrastructure only,spearman,0.248,1.0
+infrastructure only,capture10,0.461,1.0
+destinations only,spearman,0.219,1.0
+destinations only,capture10,0.294,1.0
+people only,spearman,0.405,1.0
+people only,capture10,0.483,1.0
+campus only,spearman,0.496,1.0
+campus only,capture10,0.563,1.0

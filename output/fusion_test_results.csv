@@ -1,0 +1,13 @@
+feature_set,n_features,spearman_mean,capture10_mean,deviance_mean,spearman_sd,capture10_sd,deviance_sd
+crash history only,3,0.436,0.642,0.723,0.012,0.012,0.024
+infrastructure only,5,0.203,0.178,1.225,0.066,0.059,0.033
+destinations only,5,0.232,0.345,1.143,0.03,0.072,0.03
+people only,5,0.046,0.156,1.263,0.05,0.06,0.033
+campus only,2,-0.044,0.076,1.307,0.054,0.019,0.028
+ALL sources fused,20,0.451,0.639,0.687,0.004,0.005,0.016
+"fused, no crash history",17,0.309,0.432,1.07,0.02,0.048,0.03
+fused minus crash history,17,0.309,0.432,1.07,0.02,0.048,0.03
+fused minus infrastructure,15,0.435,0.639,0.699,0.005,0.005,0.016
+fused minus destinations,15,0.445,0.646,0.712,0.008,0.01,0.02
+fused minus people,15,0.452,0.64,0.684,0.005,0.005,0.018
+fused minus campus,18,0.456,0.644,0.679,0.004,0.006,0.016

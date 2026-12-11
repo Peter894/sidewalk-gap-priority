@@ -1,0 +1,7 @@
+score,spearman_vs_bike_2025_26,capture_top10pct,ci_low,ci_high
+Random,-0.021,0.136,0.056,0.23
+City rubric only (max gap score),-0.054,0.06,0.03,0.1
+Infrastructure need only,-0.175,0.017,0.0,0.074
+Exposure only (old traffic proxy + campus),0.246,0.305,0.211,0.421
+Crash history only (ped/bike 2008-17),0.357,0.562,0.461,0.664
+Blend: risk + need + exposure,0.293,0.449,0.336,0.564
