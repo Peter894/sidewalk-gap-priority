@@ -70,11 +70,11 @@ I downloaded eight public datasets for a study box that covers both campuses and
 
 ### 4.1 Grid and fusion
 
-I projected everything to UTM zone 16N (EPSG:32616) so that distances are in meters. The main grid has hexagons with an 85 m center-to-vertex size, which is about 147 m flat to flat and 0.019 km² per cell. That gives 908 cells. I chose this size for neighborhood-scale detail, then tested four larger sizes (Section 5.3). Each point source is counted per cell, each line source is clipped to the cell and measured, and each area source is spread by overlap. The result is one row per cell.
+I projected everything to UTM zone 16N (EPSG:32616) so that distances are in meters. The pipeline is written in Python with GeoPandas, Shapely, pyproj, pandas and NumPy [16]. The main grid has hexagons with an 85 m center-to-vertex size, which is about 147 m flat to flat and 0.019 km² per cell. That gives 908 cells. I chose this size for neighborhood-scale detail, then tested four larger sizes (Section 5.3). Each point source is counted per cell, each line source is clipped to the cell and measured, and each area source is spread by overlap. The result is one row per cell.
 
 ### 4.2 Features
 
-I built 20 features in five groups (Table 2). Counts and densities are log-transformed with log(1 + x). Anything built from crashes uses 2008 to 2014 only, so the 2015 to 2017 target never leaks into a feature.
+I built 20 features in five groups (Table 2). Counts and densities are log-transformed with log(1 + x), a standard way to tame skewed count data before modeling [7]. Anything built from crashes uses 2008 to 2014 only, so the 2015 to 2017 target never leaks into a feature.
 
 **Table 2. Feature groups.**
 
@@ -105,7 +105,7 @@ Separately from the model, I built simple scoring rules of the kind a planner co
 
 ### 4.5 The tool
 
-The Streamlit app has four tabs. *Map and ranking* shows the hexagons colored by the blend, a ranked table, a plain-language explanation of any cell, and the share of the top-10% cells that match crash history alone. *Audit city gap list* scores each of the city's 51 flagged gaps by the cells it crosses and shows where my ranking and the city's rubric disagree. *Evidence* reproduces the tables in this paper. *About and limits* lists the caveats. The app reads precomputed files, so it opens in seconds.
+The Streamlit app [16] has four tabs. *Map and ranking* shows the hexagons colored by the blend, a ranked table, a plain-language explanation of any cell, and the share of the top-10% cells that match crash history alone. *Audit city gap list* scores each of the city's 51 flagged gaps by the cells it crosses and shows where my ranking and the city's rubric disagree. *Evidence* reproduces the tables in this paper. *About and limits* lists the caveats. The app reads precomputed files, so it opens in seconds.
 
 ## 5 Experiments and Results
 
@@ -223,17 +223,18 @@ Next I would do these things, none of which I have yet done:
 ## References
 
 [1] F. Sun, Y. Chang, E. Tanin, S. Karunasekera, and J. Qi, "FlexiReg: Flexible urban region representation learning," in *Proc. 31st ACM SIGKDD Conf. Knowledge Discovery and Data Mining V.2 (KDD '25)*, 2025, pp. 2702–2713. [doi:10.1145/3711896.3736965](https://doi.org/10.1145/3711896.3736965)
-[2] F. Sun, J. Qi, Y. Chang, X. Fan, S. Karunasekera, and E. Tanin, "Urban region representation learning with attentive fusion," in *Proc. IEEE Int. Conf. Data Engineering (ICDE)*, 2024.
+[2] F. Sun, J. Qi, Y. Chang, X. Fan, S. Karunasekera, and E. Tanin, "Urban region representation learning with attentive fusion," in *Proc. IEEE Int. Conf. Data Engineering (ICDE)*, 2024, pp. 4409–4421. [arXiv:2312.04606](https://doi.org/10.48550/arXiv.2312.04606)
 [3] D. R. Roberts *et al.*, "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure," *Ecography*, vol. 40, pp. 913–929, 2017. [doi:10.1111/ecog.02881](https://doi.org/10.1111/ecog.02881)
 [4] H. R. Künsch, "The jackknife and the bootstrap for general stationary observations," *Ann. Statist.*, vol. 17, no. 3, pp. 1217–1241, 1989. [doi:10.1214/aos/1176347265](https://doi.org/10.1214/aos/1176347265)
 [5] C. P. D. Birch, S. P. Oom, and J. A. Beecham, "Rectangular and hexagonal grids used for observation, experiment and simulation in ecology," *Ecological Modelling*, vol. 206, pp. 347–359, 2007. [doi:10.1016/j.ecolmodel.2007.03.041](https://doi.org/10.1016/j.ecolmodel.2007.03.041)
 [6] F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *J. Mach. Learn. Res.*, vol. 12, pp. 2825–2830, 2011. [jmlr.org](https://jmlr.org/papers/v12/pedregosa11a.html)
-[7] J. Han, J. Pei, and H. Tong, *Data Mining: Concepts and Techniques*, 4th ed. Morgan Kaufmann, 2023.
-[8] S. Openshaw, *The Modifiable Areal Unit Problem*, CATMOG 38. Norwich, UK: Geo Books, 1984.
-[9] American Association of State Highway and Transportation Officials, *Highway Safety Manual*, 1st ed., 2010.
-[10] Federal Highway Administration, *Systemic Safety Project Selection Tool*, FHWA-SA-13-019, 2013.
+[7] J. Han, J. Pei, and H. Tong, *Data Mining: Concepts and Techniques*, 4th ed. Morgan Kaufmann, 2022. [shop.elsevier.com](https://shop.elsevier.com/books/data-mining/han/978-0-12-811760-6)
+[8] S. Openshaw, *The Modifiable Areal Unit Problem*, CATMOG 38. Norwich, UK: Geo Books, 1984. [qmrg.org.uk/catmog](http://www.qmrg.org.uk/catmog/)
+[9] American Association of State Highway and Transportation Officials, *Highway Safety Manual*, 1st ed., 2010. [store.transportation.org](https://store.transportation.org/)
+[10] L. Preston, R. Storm, J. Bennett, and B. Wemple, *Systemic Safety Project Selection Tool*, FHWA-SA-13-019, Federal Highway Administration, 2013. [highways.dot.gov](https://highways.dot.gov/safety/data-analysis-tools/systemic/systemic-safety-project-selection-tool)
 [11] City of Grand Rapids, Engineering, open data services: sidewalk gaps and ramps ([MapServer](https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/ENG_CGR_Sidewalks/MapServer)), sidewalks ([FeatureServer](https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/CGR_Sidewalks/FeatureServer/0)), and crash data 2008 to 2017 ([FeatureServer](https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/CGRCrashData/FeatureServer/0)). Accessed Nov. 2026.
 [12] Grand Rapids Police Department, Traffic Crashes ([FeatureServer](https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/Traffic_Crashes/FeatureServer/0)). Accessed Nov. 2026.
 [13] U.S. Census Bureau, American Community Survey 5-year estimates and TIGERweb block-group boundaries ([api.census.gov](https://api.census.gov/data.html)). Accessed Nov. 2026.
 [14] CDC/ATSDR, Social Vulnerability Index 2022 ([atsdr.cdc.gov](https://www.atsdr.cdc.gov/place-health/php/svi/index.html)). Accessed Nov. 2026.
 [15] OpenStreetMap contributors, data under the Open Database License, retrieved through the Overpass API ([openstreetmap.org](https://www.openstreetmap.org/copyright)). Accessed Nov. 2026.
+[16] Software used (all open source): [GeoPandas](https://geopandas.org), [Shapely](https://shapely.readthedocs.io), [pyproj](https://pyproj4.github.io/pyproj), [pyogrio](https://pyogrio.readthedocs.io), [pandas](https://pandas.pydata.org), [NumPy](https://numpy.org), [Folium](https://python-visualization.github.io/folium), [pydeck](https://deckgl.readthedocs.io), [Streamlit](https://streamlit.io), [Matplotlib](https://matplotlib.org), [python-docx](https://python-docx.readthedocs.io) and [pytest](https://pytest.org). Scikit-learn is cited separately as [6]. Versions are in the repository's `requirements.txt`.

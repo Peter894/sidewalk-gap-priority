@@ -217,6 +217,8 @@ def build():
             fmt(p, after=4); add_inline(p, text, 9, italic=False)
         else:
             fmt(p); add_inline(p, text, 10)
+    doc.core_properties.author = "Eric Peterson"; doc.core_properties.last_modified_by = "Eric Peterson"
+    doc.core_properties.title = "Does Fusing Public Spatial Data Beat Crash History for Ranking Sidewalk Gaps?"
     doc.save(OUT)
     print("wrote", OUT)
 
