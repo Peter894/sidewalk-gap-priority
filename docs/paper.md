@@ -218,7 +218,7 @@ Next I would do these things, none of which I have yet done:
 - Add a walking count or a proxy for it, such as transit boardings, to get at exposure directly.
 - Ask the city whether its crash tables are filtered and what its condition codes mean.
 
-**Code and demo.** The repository holds the download scripts, the cleaning and feature code, every evaluation script, the saved result tables behind each table above, the processed data snapshot and the Streamlit app. The README lists the commands to reproduce each table. Repository: [link to be added after upload].
+**Code and demo.** The repository holds the download scripts, the cleaning and feature code, every evaluation script, the saved result tables behind each table above, the processed data snapshot and the Streamlit app. The README lists the commands to reproduce each table. Repository: [github.com/Peter894/sidewalk-gap-priority](https://github.com/Peter894/sidewalk-gap-priority).
 
 ## References
 
